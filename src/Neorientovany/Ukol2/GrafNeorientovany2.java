@@ -63,4 +63,39 @@ public class GrafNeorientovany2 {
         }
 
     }
+
+
+    public boolean jeSouvisly() {
+        List<Vrchol2> zkontrolovane = new ArrayList<>(); // zkontrolovane
+        List<Vrchol2> keKontrole = new ArrayList<>(); // co se bude kontrolovat
+
+        Vrchol2 start = vrcholy.getFirst(); // zacne se prvim vrcholem   listu vrcholy
+        keKontrole.add(start);
+        zkontrolovane.add(start); // start se kontrolovat nemusi
+
+        while(!keKontrole.isEmpty()) { // když kekntrole neni prazdne - porad mame
+            Vrchol2 aktualni = keKontrole.getFirst(); // ulozi se prvni v keKontrole
+            keKontrole.removeFirst(); // dstani se prvni(aktualni) z keKntrole
+            for(Hrana2 h : hrany) { // projde vsechyn hrany
+                Vrchol2 soused = null; // zalozi se soused, ktery je zatim null
+                if(h.getU().equals(aktualni)){ // pokud je U hrany h aktualni, ma souseda V
+                    soused = h.getV();
+                }
+
+                else if(h.getV().equals(aktualni)){ // pokud je V hrany h aktualni vrchol, ma souseda U
+                    soused = h.getU();
+                }
+
+                if (soused != null && !zkontrolovane.contains(soused)) {
+                    zkontrolovane.add(soused);
+                    keKontrole.add(soused);
+                }
+            }
+        }
+        return zkontrolovane.size() == vrcholy.size();
+
+    }
+
+
+
 }

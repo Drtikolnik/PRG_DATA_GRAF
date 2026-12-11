@@ -31,11 +31,13 @@ void main() {
 
     boolean vypnout = false;
     while(!vypnout){
+        System.out.println("");
         System.out.println("GRAAF MENUUU");
         System.out.println("1 - Přidat vrchol");
         System.out.println("2 - Přidej vrchol");
         System.out.println("3 - Vypiš sousedy");
-        System.out.println("4 - Vypnout");
+        System.out.println("4 - Vypiš souvislost grafu");
+        System.out.println("10 - Vypnout");
 
         int choice = sc.nextInt();
         sc.nextLine();
@@ -60,6 +62,14 @@ void main() {
                 break;
 
             case 4:
+                if (g.jeSouvisly()){
+                    System.out.println("GRAF JE SOUVISLÝ");
+                }else{
+                    System.out.println("GRAF JE NESOUVISLÝ");
+                }
+                break;
+
+            case 10:
                 vypnout = true;
                 break;
         }
