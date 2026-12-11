@@ -1,3 +1,4 @@
+package Neorientovany.Ukol1;
 
 public class Vrchol {
     private String nazev;

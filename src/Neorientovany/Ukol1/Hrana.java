@@ -1,3 +1,5 @@
+package Neorientovany.Ukol1;
+
 public class Hrana {
     private Vrchol u;
     private Vrchol v;

@@ -1,5 +1,5 @@
-import java.util.ArrayList;
-import java.util.*;
+import Neorientovany.Ukol1.GrafNeorientovany;
+import Neorientovany.Ukol1.Vrchol;
 
 
 void main() {
@@ -8,7 +8,7 @@ void main() {
 
 
 
-    Graf g = new Graf();
+    GrafNeorientovany g = new GrafNeorientovany();
     Vrchol a = g.pridejVrchol("A");
     Vrchol b = g.pridejVrchol("B");
     Vrchol c = g.pridejVrchol("C");
@@ -30,7 +30,7 @@ void main() {
 
     boolean vypnout = false;
     while(!vypnout){
-        System.out.println("SEZNAAM MENUUU");
+        System.out.println("GRAAF MENUUU");
         System.out.println("1 - Přidat vrchol");
         System.out.println("2 - Přidej vrchol");
         System.out.println("3 - Vypiš sousedy");
